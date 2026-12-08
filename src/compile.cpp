@@ -1,4 +1,4 @@
-#include "compile.h"
+include "compile.h"
 
 void Compile::compile_class() {
     write_open_token("class");
@@ -200,8 +200,8 @@ void Compile::compile_letStatement() {
 void Compile::compile_ifStatement() {
     write_open_token("ifStatement");
     write_token(enum_type_token::KEYWORD);
-    compile_round_brackets();                  // Тут компилируются expression , внутри круглых скобок (как и внутри квадратных)
-    compile_braces();                          // Тут компилируются statements , внутри фигурных скобок
+    compile_round_brackets();                  
+    compile_braces();                          
     if(it -> type_token == enum_type_token::ELSE) {
         compile_elseStatement();
     }
