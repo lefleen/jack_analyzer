@@ -11,15 +11,15 @@ class Compile {
     std::vector<token_table>::const_iterator it;
     std::string output_code = "";
 
-    void compile_classVarDec();
+    void compile_class_var_dec();
 
     void compile_static();
 
     void compile_field();
 
-    void compile_subroutineDec();
+    void compile_subroutine_dec();
 
-    void compile_subroutineBody();
+    void compile_subroutine_body();
 
     void compile_function();
 
@@ -27,29 +27,29 @@ class Compile {
 
     void compile_constructor();
 
-    void compile_parameterList();
+    void compile_parameter_list();
 
-    void compile_varDec();
+    void compile_var_dec();
 
     void compile_statements();
 
-    void compile_letStatement();
+    void compile_let_statement();
 
-    void compile_ifStatement();
+    void compile_if_statement();
 
-    void compile_whileStatement();
+    void compile_while_statement();
 
-    void compile_returnStatement();
+    void compile_return_statement();
 
-    void compile_doStatement();
+    void compile_do_statement();
 
-    void compile_elseStatement();
+    void compile_else_statement();
 
     void compile_expression();
 
     void compile_term();
 
-    void compile_expressionList();
+    void compile_expression_list();
 
     void write_open_token(const std::string_view str);
 
@@ -83,7 +83,7 @@ class Compile {
 
     void compile_braces();
 
-    void compile_subroutineCall();
+    void compile_subroutine_call();
 
     size_t deep_tab = 0;
 public:

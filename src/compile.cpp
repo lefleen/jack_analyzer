@@ -1,4 +1,4 @@
-include "compile.h"
+#include "compile.h"
 
 void Compile::compile_class() {
     write_open_token("class");
@@ -6,16 +6,16 @@ void Compile::compile_class() {
     write_token(enum_type_token::IDENTIFIER);
     write_token(enum_type_token::SYMBOL);
     while (it -> type_token == enum_type_token::STATIC || it -> type_token == enum_type_token::FIELD) {
-        compile_classVarDec();
+        compile_class_var_dec();
     }
     while (!is_symb('}')) {
-        compile_subroutineDec();
+        compile_subroutine_dec();
     }
     write_token(enum_type_token::SYMBOL);
     write_close_token("class");
 }
 
-void Compile::compile_classVarDec() {
+void Compile::compile_class_var_dec() {
     write_open_token("classVarDec");
     switch(it -> type_token) {
         case enum_type_token::STATIC:
@@ -51,7 +51,7 @@ void Compile::compile_field() {
 }
 
 
-void Compile::compile_subroutineDec() {
+void Compile::compile_subroutine_dec() {
     write_open_token("subroutineDec");
     switch(it -> type_token) {
         case enum_type_token::FUNCTION:
@@ -67,11 +67,11 @@ void Compile::compile_subroutineDec() {
     write_close_token("subroutineDec");
 }
 
-void Compile::compile_subroutineBody() {
+void Compile::compile_subroutine_body() {
     write_open_token("subroutineBody");
     write_token(enum_type_token::SYMBOL);
     while(it -> type_token == enum_type_token::VAR) {
-        compile_varDec();
+        compile_var_dec();
     }
     compile_statements();
     write_token(enum_type_token::SYMBOL);
@@ -83,9 +83,9 @@ void Compile::compile_function() {
     compile_type();
     write_token(enum_type_token::IDENTIFIER);
     write_token(enum_type_token::SYMBOL);
-    compile_parameterList();
+    compile_parameter_list();
     write_token(enum_type_token::SYMBOL);
-    compile_subroutineBody();
+    compile_subroutine_body();
 }
 
 void Compile::compile_method() {
@@ -93,9 +93,9 @@ void Compile::compile_method() {
     compile_type();
     write_token(enum_type_token::IDENTIFIER);
     write_token(enum_type_token::SYMBOL);
-    compile_parameterList();
+    compile_parameter_list();
     write_token(enum_type_token::SYMBOL);
-    compile_subroutineBody();
+    compile_subroutine_body();
 }
 
 void Compile::compile_constructor() {
@@ -103,12 +103,12 @@ void Compile::compile_constructor() {
     compile_type();
     write_token(enum_type_token::IDENTIFIER);
     write_token(enum_type_token::SYMBOL);
-    compile_parameterList();
+    compile_parameter_list();
     write_token(enum_type_token::SYMBOL);
-    compile_subroutineBody();
+    compile_subroutine_body();
 }
 
-void Compile::compile_parameterList() {
+void Compile::compile_parameter_list() {
     write_open_token("parameterList");
     if(!is_symb(')')) {
         while(true) {
@@ -123,7 +123,7 @@ void Compile::compile_parameterList() {
     write_close_token("parameterList");
 }
 
-void Compile::compile_varDec() {
+void Compile::compile_var_dec() {
     write_open_token("varDec");
     write_token(enum_type_token::KEYWORD);
     compile_type();
@@ -163,19 +163,19 @@ void Compile::compile_statements() {
     while(is_statement) {
         switch(it -> type_token) {
             case enum_type_token::LET:
-                compile_letStatement();
+                compile_let_statement();
                 break;
             case enum_type_token::IF:
-                compile_ifStatement();
+                compile_if_statement();
                 break;
             case enum_type_token::WHILE:
-                compile_whileStatement();
+                compile_while_statement();
                 break;
             case enum_type_token::RETURN:
-                compile_returnStatement();
+                compile_return_statement();
                 break;
             case enum_type_token::DO:
-                compile_doStatement();
+                compile_do_statement();
                 break;
             default:
                 is_statement = false;
@@ -184,7 +184,7 @@ void Compile::compile_statements() {
     write_close_token("statements");
 }
 
-void Compile::compile_letStatement() {
+void Compile::compile_let_statement() {
     write_open_token("letStatement");
     write_token(enum_type_token::KEYWORD);
     write_token(enum_type_token::IDENTIFIER);
@@ -197,23 +197,23 @@ void Compile::compile_letStatement() {
     write_close_token("letStatement");
 }
 
-void Compile::compile_ifStatement() {
+void Compile::compile_if_statement() {
     write_open_token("ifStatement");
     write_token(enum_type_token::KEYWORD);
     compile_round_brackets();                  
     compile_braces();                          
     if(it -> type_token == enum_type_token::ELSE) {
-        compile_elseStatement();
+        compile_else_statement();
     }
     write_close_token("ifStatement");
 }
 
-void Compile::compile_elseStatement() { 
+void Compile::compile_else_statement() { 
     write_token(enum_type_token::KEYWORD);
     compile_braces();
 }
 
-void Compile::compile_whileStatement() {
+void Compile::compile_while_statement() {
     write_open_token("whileStatement");
     write_token(enum_type_token::KEYWORD);
     compile_round_brackets();
@@ -221,15 +221,15 @@ void Compile::compile_whileStatement() {
     write_close_token("whileStatement");
 }
 
-void Compile::compile_doStatement() {
+void Compile::compile_do_statement() {
     write_open_token("doStatement");
     write_token(enum_type_token::KEYWORD);
-    compile_subroutineCall();
+    compile_subroutine_call();
     write_token(enum_type_token::SYMBOL);
     write_close_token("doStatement");
 }
 
-void Compile::compile_returnStatement() {
+void Compile::compile_return_statement() {
     write_open_token("returnStatement");
     write_token(enum_type_token::KEYWORD);
     if(!is_symb(';')) {
@@ -291,7 +291,7 @@ void Compile::compile_term() {
             }
             else if(is_next_symb('(') || is_next_symb('.'))
             {
-                compile_subroutineCall();
+                compile_subroutine_call();
                 break;
             }
             write_token(enum_type_token::IDENTIFIER);
@@ -306,7 +306,7 @@ void Compile::compile_term() {
     write_close_token("term");
 }
 
-void Compile::compile_expressionList() {
+void Compile::compile_expression_list() {
     write_open_token("expressionList");
     if(!is_symb(')')) {
         while(true) {
@@ -447,13 +447,13 @@ void Compile::compile_braces() {
     write_token(enum_type_token::SYMBOL);
 }
 
-void Compile::compile_subroutineCall() { 
+void Compile::compile_subroutine_call() { 
     write_token(enum_type_token::IDENTIFIER);
     if(is_symb('.')) {
         write_token(enum_type_token::SYMBOL);
         write_token(enum_type_token::IDENTIFIER);
     }
     write_token(enum_type_token::SYMBOL);
-    compile_expressionList();
+    compile_expression_list();
     write_token(enum_type_token::SYMBOL);
 }
